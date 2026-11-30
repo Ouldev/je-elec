@@ -29,7 +29,7 @@ const tones = ['ink', 'brand', 'brand', 'ink'] as const
           class="group relative rounded-[18%] shadow-xl transition-[transform,background-color,box-shadow] duration-500 hover:scale-[1.04]"
           :class="[
             tones[idx] === 'brand' ? 'bg-brand-400 shadow-brand-400/30' : (lit ? 'bg-ink-300 shadow-ink-900/30' : 'bg-ink-500 shadow-ink-900/30'),
-            lit && 'scale-[1.03] !shadow-[0_0_45px_rgba(248,185,35,0.65)]',
+            lit && '!shadow-[0_0_45px_rgba(248,185,35,0.65)]',
           ]"
           :style="{ transitionDelay: lit ? `${[0, 1, 1, 2][idx]! * 140}ms` : '0ms' }"
         >

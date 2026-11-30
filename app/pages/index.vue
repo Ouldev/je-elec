@@ -121,7 +121,7 @@ const faq = [
           </div>
           <p class="text-ink-300">
             Électricité générale, bornes de recharge, climatisation, domotique, sécurité.
-            Basculez les disjoncteurs, touchez une étiquette pour découvrir la prestation.
+            Enclenchez un disjoncteur pour découvrir la prestation.
           </p>
         </div>
         <ElectricPanel class="mx-auto mt-12 w-full lg:w-fit" />
