@@ -53,7 +53,7 @@ useSchemaOrg([
       eyebrow="Électricien à Givet"
       :title="service.title"
       :lead="service.excerpt"
-      :breadcrumbs="[{ label: 'Services', to: '/#services' }, { label: service.name }]"
+      :breadcrumbs="[{ label: service.name }]"
     >
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a :href="telHref" class="btn btn-primary" @click="trackCall(`service_${service.slug}`)">

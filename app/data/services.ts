@@ -71,7 +71,7 @@ export const services: Service[] = [
     title: 'Installation électrique neuve à Givet et Fromelennes',
     metaTitle: 'Installation électrique neuve à Givet – Électricien 08',
     metaDescription:
-      'Construction, extension, aménagement de combles ou de garage : JE ELEC réalise votre installation électrique complète conforme NF C 15-100 dans la Pointe des Ardennes.',
+      'Construction, extension, combles ou garage : JE ELEC réalise votre installation électrique complète, conforme NF C 15-100, dans la Pointe des Ardennes.',
     icon: 'lucide:plug-zap',
     excerpt: 'Construction, extension, garage ou local pro : une installation complète, pensée pour durer et conforme NF C 15-100.',
     intro: [
@@ -137,7 +137,7 @@ export const services: Service[] = [
     title: 'Mise aux normes électriques NF C 15-100 à Givet',
     metaTitle: 'Mise aux normes électrique NF C 15-100 – Givet (08)',
     metaDescription:
-      'Mise en conformité et mise en sécurité de votre installation électrique selon la norme NF C 15-100. Électricien à Givet, Fromelennes et alentours. Devis gratuit.',
+      'Mise en sécurité et mise en conformité NF C 15-100 de votre installation électrique à Givet, Fromelennes et alentours. Devis gratuit.',
     icon: 'lucide:shield-check',
     excerpt: 'Mise en sécurité et mise en conformité NF C 15-100 : terre, différentiels, liaisons équipotentielles.',
     intro: [
@@ -168,9 +168,9 @@ export const services: Service[] = [
     name: 'Tableau électrique',
     short: 'Tableau',
     title: 'Remplacement et installation de tableau électrique',
-    metaTitle: 'Tableau électrique : remplacement à Givet et Fromelennes',
+    metaTitle: 'Remplacement de tableau électrique à Givet',
     metaDescription:
-      'Remplacement de tableau électrique vétuste, ajout de différentiels, passage aux disjoncteurs modernes. JE ELEC, électricien à Givet et dans la Pointe des Ardennes.',
+      'Remplacement de tableau électrique vétuste, différentiels 30 mA, disjoncteurs modernes. JE ELEC, électricien à Givet, Fromelennes et alentours.',
     icon: 'lucide:circuit-board',
     excerpt: 'Remplacement d\'un tableau vétuste, ajout de protections, repérage clair des circuits.',
     intro: [
@@ -234,9 +234,9 @@ export const services: Service[] = [
     name: 'Climatisation réversible',
     short: 'Clim',
     title: 'Climatisation réversible : chauffage et fraîcheur toute l\'année',
-    metaTitle: 'Climatisation réversible à Givet (08) – Pose et installation',
+    metaTitle: 'Climatisation réversible à Givet – Installation',
     metaDescription:
-      'Installation de climatisation réversible (pompe à chaleur air-air) pour chauffer l\'hiver et rafraîchir l\'été. JE ELEC, Givet, Fromelennes et Pointe des Ardennes.',
+      'Climatisation réversible (pompe à chaleur air-air) pour chauffer l\'hiver et rafraîchir l\'été. Pose par JE ELEC à Givet, Fromelennes et alentours.',
     icon: 'lucide:air-vent',
     excerpt: 'Pompe à chaleur air-air pour chauffer l\'hiver et rafraîchir l\'été avec un excellent rendement.',
     intro: [
@@ -296,7 +296,7 @@ export const services: Service[] = [
     name: 'Éclairage',
     short: 'Éclairage',
     title: 'Éclairage intérieur et extérieur LED',
-    metaTitle: 'Installation éclairage LED intérieur & extérieur – Givet',
+    metaTitle: 'Éclairage LED intérieur et extérieur à Givet',
     metaDescription:
       'Spots encastrés, rubans LED, éclairage de jardin et de façade, détecteurs de présence : JE ELEC installe votre éclairage à Givet et dans la Pointe des Ardennes.',
     icon: 'lucide:lightbulb',
@@ -377,6 +377,43 @@ export const services: Service[] = [
       },
     ],
     related: ['domotique', 'alarme-visiophonie', 'renovation-electrique'],
+  },
+  {
+    slug: 'vmc-ventilation',
+    name: 'VMC & ventilation',
+    short: 'VMC',
+    title: 'VMC : installation, remplacement et contrôle à Givet',
+    metaTitle: 'VMC à Givet : installation et remplacement',
+    metaDescription:
+      'Installation, remplacement et contrôle de VMC simple flux à Givet, Fromelennes et alentours. Un air sain et un logement sans humidité. Devis gratuit.',
+    icon: 'lucide:fan',
+    excerpt: 'Installation, remplacement et contrôle de VMC pour un air sain et un logement sans humidité.',
+    intro: [
+      'La ventilation mécanique contrôlée (VMC) renouvelle l\'air de votre logement en permanence : elle évacue l\'humidité, les odeurs et les polluants de la cuisine et des pièces d\'eau. Sans elle, ou avec un moteur fatigué, la condensation s\'installe et les moisissures apparaissent, un problème fréquent dans les maisons de la vallée de la Meuse.',
+      'JE ELEC installe, remplace et contrôle votre VMC. Lorsqu\'un caisson est bruyant, encrassé ou en panne, un diagnostic permet de savoir s\'il faut le nettoyer, le réparer ou le remplacer, et de vérifier que les bouches et les entrées d\'air jouent bien leur rôle.',
+    ],
+    features: [
+      { title: 'Diagnostic de la VMC', text: 'Contrôle du caisson, du débit aux bouches, des entrées d\'air et du raccordement électrique.' },
+      { title: 'Remplacement du caisson', text: 'Remplacement d\'un moteur bruyant, défaillant ou hors d\'âge par un modèle récent et économe.' },
+      { title: 'Installation neuve', text: 'Pose d\'une VMC simple flux autoréglable ou hygroréglable, en rénovation comme en construction.' },
+      { title: 'Bouches et entrées d\'air', text: 'Mise en place ou remplacement des bouches d\'extraction et des entrées d\'air sur les menuiseries.' },
+    ],
+    highlights: ['Air sain, moins d\'humidité', 'Remplacement après diagnostic', 'Simple flux autoréglable ou hygroréglable'],
+    faq: [
+      {
+        q: 'Faut-il arrêter la VMC de temps en temps ?',
+        a: 'Non : une VMC est conçue pour fonctionner en continu. La couper favorise l\'humidité et la condensation dans le logement.',
+      },
+      {
+        q: 'Ma VMC est bruyante ou n\'aspire plus, que faire ?',
+        a: 'Un bruit inhabituel ou une aspiration faible signalent souvent un caisson encrassé ou un moteur usé. Un contrôle permet de savoir s\'il suffit de l\'entretenir ou s\'il faut le remplacer.',
+      },
+      {
+        q: 'Autoréglable ou hygroréglable : quelle différence ?',
+        a: 'La VMC autoréglable extrait un débit d\'air constant. L\'hygroréglable adapte son débit au taux d\'humidité des pièces, ce qui limite les pertes de chaleur.',
+      },
+    ],
+    related: ['renovation-electrique', 'installation-electrique', 'climatisation-reversible'],
   },
 ]
 

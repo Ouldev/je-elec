@@ -2,9 +2,9 @@
 import { telHref } from '~/data/business'
 
 useSeoMeta({
-  title: 'Temps de recharge voiture électrique : calculateur prise, Green\'Up, borne',
+  title: 'Temps de recharge voiture électrique : calculateur',
   description:
-    'Combien de temps pour recharger votre voiture électrique à la maison ? Comparez prise classique, prise Green\'Up et borne 7, 11 ou 22 kW selon votre batterie. Calcul gratuit.',
+    'Combien de temps pour recharger votre voiture électrique à la maison ? Comparez prise, Green\'Up et borne 7, 11 ou 22 kW. Calcul gratuit.',
 })
 defineOgImage('Page', { title: 'Temps de recharge de votre voiture électrique', description: 'Prise, Green\'Up ou borne : le comparatif en 1 minute', tag: 'Outil gratuit' })
 

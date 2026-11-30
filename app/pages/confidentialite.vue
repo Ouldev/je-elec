@@ -5,6 +5,7 @@ useSeoMeta({
   title: 'Politique de confidentialité et cookies',
   description: 'Comment JE ELEC traite vos données personnelles et utilise les cookies sur le site je-elec.fr.',
 })
+defineOgImage('Page', { title: 'Politique de confidentialité', description: 'Vos données et les cookies sur je-elec.fr' })
 
 const { open } = useConsent()
 </script>

@@ -2,9 +2,9 @@
 import { diagnosticQuestions } from '~/data/diagnostic'
 
 useSeoMeta({
-  title: 'Diagnostic électrique gratuit en ligne : votre installation est-elle sûre ?',
+  title: 'Diagnostic électrique gratuit en 6 questions',
   description:
-    'Testez la sécurité de votre installation électrique en 6 questions : tableau, différentiel 30 mA, prise de terre, salle de bain. Résultat immédiat et conseils d\'un électricien de Givet.',
+    'Testez la sécurité de votre installation électrique en 6 questions : tableau, différentiel, terre, salle de bain. Résultat immédiat et gratuit.',
 })
 defineOgImage('Page', { title: 'Mon installation électrique est-elle sûre ?', description: 'Diagnostic express gratuit en 6 questions', tag: 'Outil gratuit' })
 

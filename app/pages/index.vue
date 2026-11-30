@@ -6,7 +6,7 @@ import { tools } from '~/data/tools'
 useSeoMeta({
   title: 'Électricien à Givet et Fromelennes (08) – Devis gratuit',
   description:
-    'JE ELEC, électricien à Givet et Fromelennes : installation, rénovation, mise aux normes, dépannage, bornes de recharge IRVE, climatisation. Particuliers et pros. Devis gratuit.',
+    'JE ELEC, électricien à Givet et Fromelennes : installation, rénovation, mise aux normes, dépannage, bornes IRVE, climatisation. Devis gratuit.',
 })
 
 defineOgImage('Page', {
@@ -116,7 +116,7 @@ const faq = [
               Nos prestations
             </p>
             <h2 id="services-title" class="mt-3 text-3xl font-bold !text-white sm:text-4xl">
-              11 circuits, un seul électricien
+              Électricien à Givet : {{ services.length }} prestations, un seul interlocuteur
             </h2>
           </div>
           <p class="text-ink-300">
@@ -161,7 +161,7 @@ const faq = [
             Outils gratuits
           </p>
           <h2 id="tools-title" class="mt-3 text-3xl font-bold sm:text-4xl">
-            Faites le point en 1 minute
+            Diagnostic électrique et temps de recharge gratuits
           </h2>
           <div class="mt-8 grid gap-4">
             <ToolCard v-for="t in tools" :key="t.to" :tool="t" />

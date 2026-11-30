@@ -5,6 +5,7 @@ useSeoMeta({
   title: 'Mentions légales',
   description: 'Mentions légales du site je-elec.fr, édité par JE ELEC, entreprise d\'électricité générale à Fromelennes (08).',
 })
+defineOgImage('Page', { title: 'Mentions légales', description: 'JE ELEC – électricité générale à Fromelennes (08)' })
 </script>
 
 <template>
