@@ -27,7 +27,7 @@ const byPostalCode = computed(() => {
       :breadcrumbs="[{ label: 'Zone d\'intervention' }]"
     />
 
-    <section class="container-site grid gap-14 py-16 lg:grid-cols-2 lg:py-24">
+    <section class="container-site grid gap-14 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
       <div class="space-y-5 text-lg leading-relaxed text-ink-700">
         <h2 class="text-2xl font-bold sm:text-3xl">
           Un artisan de proximité, à Givet et alentours
@@ -48,14 +48,21 @@ const byPostalCode = computed(() => {
         </a>
       </div>
 
-      <div class="space-y-6">
+      <ZoneNetwork />
+    </section>
+
+    <section class="container-site pb-16 lg:pb-24">
+      <h2 class="text-2xl font-bold sm:text-3xl">
+        Communes desservies
+      </h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div v-for="[cp, cities] in byPostalCode" :key="cp" class="rounded-2xl border border-ink-200 p-6">
-          <h2 class="font-display text-lg font-semibold">
-            Secteur {{ cp }}
-          </h2>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            <li v-for="name in cities" :key="name" class="rounded-full bg-ink-50 px-3 py-1.5 text-sm text-ink-700">
-              {{ name }}
+          <h3 class="font-mono text-sm font-semibold text-brand-600">
+            {{ cp }}
+          </h3>
+          <ul class="mt-3 space-y-1.5 text-ink-700">
+            <li v-for="name in cities" :key="name" class="flex items-center gap-2">
+              <span class="size-1.5 rotate-45 bg-brand-400" />{{ name }}
             </li>
           </ul>
         </div>

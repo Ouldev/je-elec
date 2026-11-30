@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { business, mailHref, telHref } from '~/data/business'
 import { services } from '~/data/services'
+import { tools } from '~/data/tools'
 
 const { trackCall, trackEmail } = useTracking()
 const year = new Date().getFullYear()
@@ -52,6 +53,14 @@ const { open: openConsent } = useConsent()
         <NuxtLink to="/zone-intervention" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-400 hover:text-brand-300">
           Voir toutes les communes <Icon name="lucide:arrow-right" class="size-4" />
         </NuxtLink>
+        <h2 class="mt-8 font-display text-sm font-semibold tracking-wider text-white uppercase">
+          Outils gratuits
+        </h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li v-for="t in tools" :key="t.to">
+            <NuxtLink :to="t.to" class="hover:text-brand-400">{{ t.title }}</NuxtLink>
+          </li>
+        </ul>
       </div>
 
       <div>

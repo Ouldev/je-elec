@@ -42,7 +42,7 @@ const { open } = useConsent()
           Gérer mes préférences
         </button>
         <p class="mt-4">
-          Le fil Facebook affiché sur la page d'accueil n'est chargé que si vous cliquez sur « Afficher les publications » ; Meta peut alors déposer ses propres cookies.
+          Les liens vers Facebook et Instagram sont de simples liens : aucun script ni cookie de Meta n'est chargé sur ce site.
         </p>
       </div>
       <div>

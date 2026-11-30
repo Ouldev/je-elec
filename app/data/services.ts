@@ -7,6 +7,8 @@ export interface Service {
   slug: string
   /** Nom court (menus, cartes) */
   name: string
+  /** Étiquette très courte (repérage du tableau électrique) */
+  short: string
   /** H1 de la page */
   title: string
   /** <title> (≈ 50-60 caractères, sans le nom du site ajouté automatiquement) */
@@ -28,6 +30,7 @@ export const services: Service[] = [
   {
     slug: 'depannage-electrique',
     name: 'Dépannage électrique',
+    short: 'Dépannage',
     title: 'Dépannage électrique à Givet et dans la Pointe des Ardennes',
     metaTitle: 'Dépannage électrique à Givet (08) – Intervention rapide',
     metaDescription:
@@ -64,6 +67,7 @@ export const services: Service[] = [
   {
     slug: 'installation-electrique',
     name: 'Installation électrique',
+    short: 'Installation',
     title: 'Installation électrique neuve à Givet et Fromelennes',
     metaTitle: 'Installation électrique neuve à Givet – Électricien 08',
     metaDescription:
@@ -96,6 +100,7 @@ export const services: Service[] = [
   {
     slug: 'renovation-electrique',
     name: 'Rénovation électrique',
+    short: 'Rénovation',
     title: 'Rénovation électrique de maison et d\'appartement dans les Ardennes',
     metaTitle: 'Rénovation électrique à Givet et Fromelennes (08)',
     metaDescription:
@@ -128,6 +133,7 @@ export const services: Service[] = [
   {
     slug: 'mise-aux-normes-electriques',
     name: 'Mise aux normes',
+    short: 'Normes',
     title: 'Mise aux normes électriques NF C 15-100 à Givet',
     metaTitle: 'Mise aux normes électrique NF C 15-100 – Givet (08)',
     metaDescription:
@@ -160,6 +166,7 @@ export const services: Service[] = [
   {
     slug: 'tableau-electrique',
     name: 'Tableau électrique',
+    short: 'Tableau',
     title: 'Remplacement et installation de tableau électrique',
     metaTitle: 'Tableau électrique : remplacement à Givet et Fromelennes',
     metaDescription:
@@ -192,6 +199,7 @@ export const services: Service[] = [
   {
     slug: 'borne-de-recharge',
     name: 'Borne de recharge IRVE',
+    short: 'Borne IRVE',
     title: 'Installation de borne de recharge pour véhicule électrique (IRVE)',
     metaTitle: 'Borne de recharge voiture électrique à Givet – IRVE',
     metaDescription:
@@ -224,6 +232,7 @@ export const services: Service[] = [
   {
     slug: 'climatisation-reversible',
     name: 'Climatisation réversible',
+    short: 'Clim',
     title: 'Climatisation réversible : chauffage et fraîcheur toute l\'année',
     metaTitle: 'Climatisation réversible à Givet (08) – Pose et installation',
     metaDescription:
@@ -256,6 +265,7 @@ export const services: Service[] = [
   {
     slug: 'domotique',
     name: 'Domotique',
+    short: 'Domotique',
     title: 'Domotique et maison connectée',
     metaTitle: 'Domotique et maison connectée à Givet – JE ELEC',
     metaDescription:
@@ -284,6 +294,7 @@ export const services: Service[] = [
   {
     slug: 'eclairage',
     name: 'Éclairage',
+    short: 'Éclairage',
     title: 'Éclairage intérieur et extérieur LED',
     metaTitle: 'Installation éclairage LED intérieur & extérieur – Givet',
     metaDescription:
@@ -312,6 +323,7 @@ export const services: Service[] = [
   {
     slug: 'alarme-visiophonie',
     name: 'Alarme & visiophonie',
+    short: 'Alarme',
     title: 'Alarme, visiophonie et interphonie',
     metaTitle: 'Alarme et visiophone à Givet (08) – Installation',
     metaDescription:
@@ -340,6 +352,7 @@ export const services: Service[] = [
   {
     slug: 'motorisation-volets-roulants',
     name: 'Motorisation de volets',
+    short: 'Volets',
     title: 'Motorisation de volets roulants',
     metaTitle: 'Motorisation de volets roulants à Givet – JE ELEC',
     metaDescription:

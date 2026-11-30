@@ -2,7 +2,7 @@
 import { business, mailHref, telHref } from '~/data/business'
 import { services } from '~/data/services'
 
-const props = defineProps<{ defaultService?: string }>()
+const props = defineProps<{ defaultService?: string, defaultMessage?: string }>()
 
 const { public: { web3formsKey } } = useRuntimeConfig()
 const { trackLead, trackCall } = useTracking()
@@ -12,10 +12,18 @@ const form = reactive({
   phone: '',
   email: '',
   city: '',
-  service: props.defaultService ?? '',
+  service: '',
   message: '',
   consent: false,
   botcheck: false,
+})
+
+// Site statique : la query n'existe qu'au client → préremplissage après hydratation.
+onMounted(() => {
+  if (props.defaultService)
+    form.service = props.defaultService
+  if (props.defaultMessage)
+    form.message = props.defaultMessage
 })
 
 const consentError = ref(false)

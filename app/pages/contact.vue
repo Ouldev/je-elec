@@ -10,6 +10,7 @@ defineOgImage('Page', { title: 'Contact & devis gratuit', description: '06 71 76
 
 const route = useRoute()
 const defaultService = typeof route.query.service === 'string' ? route.query.service : undefined
+const defaultMessage = typeof route.query.message === 'string' ? route.query.message.slice(0, 2000) : undefined
 const { trackCall, trackEmail } = useTracking()
 </script>
 
@@ -60,7 +61,7 @@ const { trackCall, trackEmail } = useTracking()
         </a>
       </div>
 
-      <ContactForm :default-service="defaultService" />
+      <ContactForm :default-service="defaultService" :default-message="defaultMessage" />
     </section>
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { business, telHref } from '~/data/business'
 import { serviceBySlug, services } from '~/data/services'
+import { toolForService } from '~/data/tools'
 
 const route = useRoute()
 const found = serviceBySlug(route.params.slug as string)
@@ -9,6 +10,7 @@ if (!found)
   throw createError({ statusCode: 404, statusMessage: 'Prestation introuvable', fatal: true })
 
 const service = found!
+const tool = toolForService(service.slug)
 const related = service.related.map(serviceBySlug).filter(s => !!s)
 const { trackCall } = useTracking()
 
@@ -70,6 +72,8 @@ useSchemaOrg([
             {{ p }}
           </p>
         </div>
+
+        <ToolCard v-if="tool" :tool="tool" class="mt-10" />
 
         <h2 id="prestation" class="mt-14 text-2xl font-bold sm:text-3xl">
           Ce que comprend la prestation

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { business, telHref } from '~/data/business'
 import { services } from '~/data/services'
+import { tools } from '~/data/tools'
 
 useSeoMeta({
   title: 'Électricien à Givet et Fromelennes (08) – Devis gratuit',
@@ -112,25 +113,26 @@ const faq = [
     <!-- SERVICES -->
     <section id="services" class="bg-blueprint bg-ink-900 py-16 lg:py-24" aria-labelledby="services-title">
       <div class="container-site">
-        <div class="max-w-2xl">
-          <p class="eyebrow !text-brand-400">
-            Nos prestations
-          </p>
-          <h2 id="services-title" class="mt-3 text-3xl font-bold !text-white sm:text-4xl">
-            Tous vos travaux d'électricité, du dépannage à la maison connectée
-          </h2>
-          <p class="mt-4 text-ink-300">
-            Un seul interlocuteur pour l'électricité générale, les bornes de recharge, la climatisation réversible, la domotique et la sécurité.
-          </p>
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-14">
+          <div>
+            <p class="eyebrow !text-brand-400">
+              Nos prestations
+            </p>
+            <h2 id="services-title" class="mt-3 text-3xl font-bold !text-white sm:text-4xl">
+              Tous vos travaux d'électricité, du dépannage à la maison connectée
+            </h2>
+          </div>
+          <div>
+            <p class="text-ink-300">
+              Un seul interlocuteur pour l'électricité générale, les bornes de recharge, la climatisation réversible, la domotique et la sécurité.
+              Chaque prestation est un circuit de notre tableau : à vous de jouer.
+            </p>
+            <NuxtLink to="/services" class="btn btn-ghost mt-6">
+              Toutes les prestations en détail <Icon name="lucide:arrow-right" class="size-4" />
+            </NuxtLink>
+          </div>
         </div>
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <ServiceCard v-for="s in services.slice(0, 9)" :key="s.slug" :service="s" />
-        </div>
-        <div class="mt-10 text-center">
-          <NuxtLink to="/services" class="btn btn-ghost">
-            Voir toutes les prestations <Icon name="lucide:arrow-right" class="size-4" />
-          </NuxtLink>
-        </div>
+        <ElectricPanel class="mx-auto mt-12 w-full lg:w-fit" />
       </div>
     </section>
 
@@ -162,7 +164,7 @@ const faq = [
 
     <!-- ZONE -->
     <section id="zone" class="bg-blueprint-light bg-ink-50 py-20 lg:py-24" aria-labelledby="zone-title">
-      <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+      <div class="container-site grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div>
           <p class="eyebrow">
             Zone d'intervention
@@ -177,11 +179,7 @@ const faq = [
             Voir la zone d'intervention
           </NuxtLink>
         </div>
-        <ul class="flex flex-wrap gap-2.5">
-          <li v-for="c in business.areaServed" :key="c.name" class="rounded-full border border-ink-200 bg-white flex items-center gap-1 px-4 py-2 text-sm font-medium text-ink-700" :class="{ 'border-brand-400! bg-brand-50! text-ink-900!': 'main' in c }">
-            <Icon name="lucide:map-pin" class="size-3.5 align-[-2px] text-brand-500" />{{ c.name }}
-          </li>
-        </ul>
+        <ZoneNetwork />
       </div>
     </section>
 
@@ -198,16 +196,21 @@ const faq = [
           <p class="mt-5 leading-relaxed text-ink-600">
             Tableaux électriques, bornes de recharge, systèmes d'alarme, rénovations complètes : retrouvez nos dernières réalisations en images.
           </p>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a :href="business.socials.instagram" target="_blank" rel="noopener" class="btn btn-dark">
-              <Icon name="simple-icons:instagram" class="size-4" /> @je_elec_
-            </a>
-            <a :href="business.socials.facebook" target="_blank" rel="noopener" class="btn border border-ink-200 text-ink-800 hover:bg-ink-50">
-              <Icon name="simple-icons:facebook" class="size-4 text-[#1877f2]" /> Page Facebook
-            </a>
-          </div>
         </div>
-        <FacebookFeed />
+        <SocialCards />
+      </div>
+    </section>
+
+    <!-- OUTILS -->
+    <section id="outils" class="container-site py-16 lg:py-20" aria-labelledby="tools-title">
+      <p class="eyebrow">
+        Outils gratuits
+      </p>
+      <h2 id="tools-title" class="mt-3 text-3xl font-bold sm:text-4xl">
+        Faites le point avant de nous appeler
+      </h2>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <ToolCard v-for="t in tools" :key="t.to" :tool="t" />
       </div>
     </section>
 
