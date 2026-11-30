@@ -66,7 +66,8 @@ const contactLink = computed(() => {
     return `- ${q.question} ${i !== undefined ? q.options[Number(i)]!.label : '—'}`
   })
   return {
-    path: '/contact',
+    path: '/',
+    hash: '#contact',
     query: {
       service: 'Mise aux normes',
       message: `Bonjour, j'ai fait le diagnostic express sur le site (résultat : ${level.value.label}, ${score.value}/${DIAG_MAX}).\n\n${lines.join('\n')}\n\nJe souhaite un contrôle de mon installation.`,

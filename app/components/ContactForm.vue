@@ -19,12 +19,14 @@ const form = reactive({
 })
 
 // Site statique : la query n'existe qu'au client → préremplissage après hydratation.
-onMounted(() => {
+function prefill() {
   if (props.defaultService)
     form.service = props.defaultService
   if (props.defaultMessage)
     form.message = props.defaultMessage
-})
+}
+onMounted(prefill)
+watch(() => [props.defaultService, props.defaultMessage], prefill)
 
 const consentError = ref(false)
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')

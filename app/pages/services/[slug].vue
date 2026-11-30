@@ -53,13 +53,13 @@ useSchemaOrg([
       eyebrow="Électricien à Givet"
       :title="service.title"
       :lead="service.excerpt"
-      :breadcrumbs="[{ label: 'Services', to: '/services' }, { label: service.name }]"
+      :breadcrumbs="[{ label: 'Services', to: '/#services' }, { label: service.name }]"
     >
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a :href="telHref" class="btn btn-primary" @click="trackCall(`service_${service.slug}`)">
           <Icon name="lucide:phone" class="size-4" /> {{ business.phone.display }}
         </a>
-        <NuxtLink :to="{ path: '/contact', query: { service: service.name } }" class="btn btn-ghost">
+        <NuxtLink :to="{ path: '/', hash: '#contact', query: { service: service.name } }" class="btn btn-ghost">
           Devis gratuit
         </NuxtLink>
       </div>
@@ -138,7 +138,7 @@ useSchemaOrg([
             <a :href="telHref" class="btn btn-primary mt-6 w-full" @click="trackCall(`sidebar_${service.slug}`)">
               <Icon name="lucide:phone" class="size-4" /> {{ business.phone.display }}
             </a>
-            <NuxtLink :to="{ path: '/contact', query: { service: service.name } }" class="btn btn-ghost mt-3 w-full">
+            <NuxtLink :to="{ path: '/', hash: '#contact', query: { service: service.name } }" class="btn btn-ghost mt-3 w-full">
               Demander un devis
             </NuxtLink>
           </div>

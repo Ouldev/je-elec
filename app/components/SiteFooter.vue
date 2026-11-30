@@ -50,9 +50,9 @@ const { open: openConsent } = useConsent()
         <p class="mt-4 text-sm leading-relaxed">
           {{ business.areaServed.slice(0, 8).map(c => c.name).join(', ') }} et toute la Pointe des Ardennes.
         </p>
-        <NuxtLink to="/zone-intervention" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-400 hover:text-brand-300">
+        <AnchorLink to="/#zone" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-400 hover:text-brand-300">
           Voir toutes les communes <Icon name="lucide:arrow-right" class="size-4" />
-        </NuxtLink>
+        </AnchorLink>
         <h2 class="mt-8 font-display text-sm font-semibold tracking-wider text-white uppercase">
           Outils gratuits
         </h2>

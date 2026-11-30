@@ -24,9 +24,9 @@ const { trackCall } = useTracking()
         <a :href="telHref" class="btn btn-dark" @click="trackCall('cta_band')">
           <Icon name="lucide:phone" class="size-4" /> {{ business.phone.display }}
         </a>
-        <NuxtLink to="/contact" class="btn border border-ink-900/20 bg-white/60 text-ink-900 hover:bg-white">
+        <AnchorLink to="/#contact" class="btn border border-ink-900/20 bg-white/60 text-ink-900 hover:bg-white">
           Demander un devis
-        </NuxtLink>
+        </AnchorLink>
       </div>
     </div>
   </section>

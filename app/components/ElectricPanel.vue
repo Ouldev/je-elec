@@ -30,31 +30,6 @@ const activeState = computed(() => {
   return levers.value[indexOf(active.value)] ? 'on' : 'off'
 })
 
-// --- Retour sensoriel : « clac » synthétisé + vibration ------------------------
-let audio: AudioContext | undefined
-function clack(on: boolean) {
-  try {
-    navigator.vibrate?.(12)
-    audio ??= new AudioContext()
-    const t = audio.currentTime
-    const len = Math.floor(audio.sampleRate * 0.035)
-    const buffer = audio.createBuffer(1, len, audio.sampleRate)
-    const data = buffer.getChannelData(0)
-    for (let i = 0; i < len; i++)
-      data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 4
-    const src = audio.createBufferSource()
-    src.buffer = buffer
-    const filter = audio.createBiquadFilter()
-    filter.type = 'bandpass'
-    filter.frequency.value = on ? 2600 : 1700
-    const gain = audio.createGain()
-    gain.gain.setValueAtTime(0.35, t)
-    src.connect(filter).connect(gain).connect(audio.destination)
-    src.start(t)
-  }
-  catch {}
-}
-
 function toggle(s: Service) {
   const i = indexOf(s)
   levers.value[i] = !levers.value[i]
@@ -76,6 +51,14 @@ function test(r: number) {
   clack(false)
   setTimeout(() => { tripped.value = null }, 500)
 }
+
+// Tactile : pas de « mouseleave » → on désélectionne en touchant ailleurs que sur le tableau
+function onOutside(e: PointerEvent) {
+  if (root.value && !root.value.contains(e.target as Node))
+    active.value = null
+}
+onMounted(() => document.addEventListener('pointerdown', onOutside))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside))
 
 // --- Mise sous tension à l'apparition ------------------------------------------
 onMounted(() => {
@@ -149,65 +132,78 @@ onMounted(() => {
           <!-- Interrupteur différentiel : coupe toute la rangée -->
           <li class="hidden lg:block">
             <span class="mb-1.5 flex h-11 items-center justify-center rounded bg-ink-50 px-1 text-center font-mono text-xs text-ink-500 ring-1 ring-ink-200">ID 30 mA</span>
+            <!-- Manette à gauche, indications à droite -->
             <div
-              class="relative flex h-[150px] w-[128px] flex-col items-center justify-between rounded-md bg-gradient-to-b from-white to-ink-100 px-2.5 py-2.5 ring-1 ring-ink-200"
+              class="relative flex h-[150px] w-[128px] items-center gap-2.5 rounded-md bg-gradient-to-b from-white to-ink-100 px-2.5 py-2.5 ring-1 ring-ink-200 transition-opacity duration-300"
               :class="{ 'animate-[shake_0.4s_ease-in-out]': tripped === r }"
             >
-              <span class="flex w-full items-center justify-between font-mono text-xs text-ink-500">
-                <span>40A</span>
-                <button
-                  type="button"
-                  class="rounded-sm bg-brand-400 px-1.5 text-[11px] font-bold text-ink-950 shadow-[0_2px_0_#b15809] transition-transform active:translate-y-0.5 active:shadow-none"
-                  :aria-label="`Tester l'interrupteur différentiel de la rangée ${r + 1}`"
-                  @click="test(r)"
-                >
-                  T
-                </button>
-              </span>
+              <span class="veil" :class="{ 'is-on': active }" aria-hidden="true" />
               <button
                 type="button"
-                class="lever-slot w-10 cursor-pointer"
+                class="lever-slot h-[6.5rem] w-10 shrink-0 cursor-pointer"
                 :aria-pressed="mains[r]"
                 :aria-label="`Interrupteur différentiel rangée ${r + 1} : ${mains[r] ? 'enclenché' : 'coupé'}`"
                 @click="toggleMain(r)"
               >
                 <span class="lever-handle" :class="{ 'is-off': !mains[r] }" />
               </button>
-              <span class="font-display text-xs font-bold text-ink-700">JE <span class="text-brand-500">ELEC</span></span>
+              <span class="flex h-full flex-1 flex-col items-center justify-between font-mono text-xs text-ink-500">
+                <span>40A</span>
+                <button
+                  type="button"
+                  class="rounded-sm bg-brand-400 px-2 py-0.5 text-xs font-bold text-ink-950 shadow-[0_2px_0_#b15809] transition-transform active:translate-y-0.5 active:shadow-none"
+                  :aria-label="`Tester l'interrupteur différentiel de la rangée ${r + 1}`"
+                  @click="test(r)"
+                >
+                  T
+                </button>
+                <span class="text-center font-display text-[11px] leading-tight font-bold text-ink-700">JE<br><span class="text-brand-500">ELEC</span></span>
+              </span>
             </div>
           </li>
 
-          <li v-for="s in row" :key="s.slug" class="lg:w-[92px]">
+          <li
+            v-for="s in row"
+            :key="s.slug"
+            class="relative transition-transform duration-300 lg:w-[92px]"
+            :class="active?.slug === s.slug ? 'z-10 lg:-translate-y-1.5' : ''"
+          >
+            <!-- Voile opaque (pas d'opacity : le rail DIN se verrait au travers) -->
+            <span class="veil" :class="{ 'is-on': active && active.slug !== s.slug }" aria-hidden="true" />
             <!-- Étiquette = lien vers la prestation -->
             <NuxtLink
               :to="`/services/${s.slug}`"
-              class="mb-1.5 flex h-11 flex-col items-center justify-center rounded bg-ink-50 px-1 text-center ring-1 ring-ink-200 transition-colors hover:bg-brand-50 hover:ring-brand-400"
+              class="mb-1.5 flex h-11 flex-col items-center justify-center rounded px-1 text-center ring-1 transition-colors"
+              :class="active?.slug === s.slug ? 'bg-brand-400 ring-brand-500' : 'bg-ink-50 ring-ink-200 hover:bg-brand-50 hover:ring-brand-400'"
               @mouseenter="active = s"
               @focus="active = s"
             >
-              <span class="font-mono text-[11px] leading-none text-ink-500">{{ circuit(s) }}</span>
+              <span class="font-mono text-[11px] leading-none" :class="active?.slug === s.slug ? 'text-ink-800' : 'text-ink-500'">{{ circuit(s) }}</span>
               <span class="mt-0.5 w-full truncate text-[13px] leading-tight font-semibold text-ink-900">{{ s.short }}</span>
               <span class="sr-only"> – {{ s.name }}</span>
             </NuxtLink>
-            <!-- Corps = interrupteur ON / OFF -->
+            <!-- Corps = interrupteur ON / OFF : manette à gauche, indications à droite -->
             <button
               type="button"
-              class="group relative flex h-[150px] w-full cursor-pointer flex-col items-center justify-between rounded-md bg-gradient-to-b from-white to-ink-100 px-2 py-2.5 ring-1 ring-ink-200 transition-[box-shadow,transform] duration-150 hover:shadow-lg hover:ring-brand-400 active:scale-[0.97]"
+              class="group relative flex h-[150px] w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2.5 transition-[box-shadow,background-color] duration-300 active:scale-[0.97]"
+              :class="active?.slug === s.slug
+                ? 'bg-gradient-to-b from-brand-50 to-white ring-2 ring-brand-400 shadow-[0_0_32px_rgba(248,185,35,0.55)]'
+                : 'bg-gradient-to-b from-white to-ink-100 ring-1 ring-ink-200 hover:shadow-lg'"
               :aria-pressed="levers[indexOf(s)]"
               :aria-label="`${s.name} : ${levers[indexOf(s)] ? 'enclenché' : 'coupé'}. Basculer le disjoncteur.`"
               @mouseenter="active = s"
               @focus="active = s"
               @click="toggle(s)"
             >
-              <span class="flex w-full items-center justify-between" aria-hidden="true">
-                <Icon :name="s.icon" class="size-[18px] text-ink-500 transition-colors group-hover:text-brand-600" />
-                <span class="size-2 rounded-full transition-all duration-300" :class="live(s) ? 'bg-brand-400 shadow-[0_0_8px_rgba(248,185,35,0.95)]' : 'bg-ink-300'" />
-              </span>
-              <span class="lever-slot w-9" aria-hidden="true">
+              <span class="lever-slot h-[6.5rem] w-8 shrink-0" :class="{ 'is-live': live(s) }" aria-hidden="true">
                 <span class="lever-handle" :class="{ 'is-off': !levers[indexOf(s)] }" />
               </span>
-              <span class="font-mono text-[11px] font-semibold" :class="levers[indexOf(s)] ? 'text-ink-700' : 'text-ink-400'" aria-hidden="true">
-                {{ levers[indexOf(s)] ? 'I · ON' : 'O · OFF' }}
+              <span class="flex h-full flex-1 flex-col items-center justify-between" aria-hidden="true">
+                <Icon :name="s.icon" class="size-5 transition-colors" :class="active?.slug === s.slug ? 'text-brand-600' : 'text-ink-500'" />
+                <span class="size-2.5 rounded-full transition-all duration-300" :class="live(s) ? 'bg-brand-400 shadow-[0_0_10px_rgba(248,185,35,0.95)]' : 'bg-ink-300'" />
+                <span class="font-mono text-[11px] font-bold" :class="levers[indexOf(s)] ? 'text-ink-800' : 'text-ink-400'">
+                  {{ levers[indexOf(s)] ? 'ON' : 'OFF' }}
+                </span>
               </span>
             </button>
           </li>
@@ -230,11 +226,28 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  height: 4.5rem;
   border-radius: 0.45rem;
   background: linear-gradient(to bottom, #2a2b2f, #3f4145);
   box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45);
   padding: 3px;
+}
+/* Mise en avant du circuit sélectionné : les autres modules passent sous un voile */
+.veil {
+  position: absolute;
+  inset: -1px;
+  z-index: 5;
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.62);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.veil.is-on {
+  opacity: 1;
+}
+/* Circuit sous tension : liseré jaune autour de la fente */
+.lever-slot.is-live {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 0 0 2px rgb(248 185 35 / 0.6), 0 0 10px rgb(248 185 35 / 0.35);
 }
 .lever-handle {
   display: block;

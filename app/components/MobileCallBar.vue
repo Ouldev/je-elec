@@ -10,9 +10,9 @@ const { trackCall } = useTracking()
       <a :href="telHref" class="btn btn-primary !py-3" @click="trackCall('mobile_bar')">
         <Icon name="lucide:phone" class="size-4" /> Appeler
       </a>
-      <NuxtLink to="/contact" class="btn btn-ghost !py-3">
+      <AnchorLink to="/#contact" class="btn btn-ghost !py-3">
         <Icon name="lucide:file-text" class="size-4" /> Devis gratuit
-      </NuxtLink>
+      </AnchorLink>
     </div>
   </div>
 </template>
